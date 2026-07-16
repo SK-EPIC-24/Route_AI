@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RouteAI — Find the Smartest Route, Powered by Your Own Data</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<div class="app-shell">
+
+  <!-- ============ SIDEBAR ============ -->
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 32 32" width="26" height="26">
+          <circle cx="6" cy="16" r="3.4" fill="var(--accent-route)"/>
+          <circle cx="26" cy="8" r="3.4" fill="var(--accent-alt)"/>
+          <circle cx="26" cy="24" r="3.4" fill="var(--warn)"/>
+          <path d="M9 15 L23 9" stroke="var(--accent-route)" stroke-width="2" fill="none" stroke-linecap="round"/>
+          <path d="M9 17 L23 23" stroke="var(--accent-route)" stroke-width="2" fill="none" stroke-linecap="round" opacity="0.45"/>
+        </svg>
+      </div>
+      <div>
+        <div class="brand-name">RouteAI</div>
+        <div class="brand-tag">smartest route, your own data</div>
+      </div>
+    </div>
+
+    <form id="route-form" class="route-form">
+
+      <div class="field">
+        <label for="start">Start</label>
+        <select id="start" required></select>
+      </div>
+
+      <div class="field">
+        <label for="destination">Destination</label>
+        <select id="destination" required></select>
+      </div>
+
+      <div class="field" id="stops-field">
+        <label>Stops <span class="muted">(optional)</span></label>
+        <div id="stops-list" class="stops-list"></div>
+        <button type="button" id="add-stop" class="btn-ghost small">+ Add stop</button>
+      </div>
+
+      <div class="field">
+        <label>Route preference</label>
+        <div class="segmented" id="preference-toggle">
+          <button type="button" class="seg active" data-value="fastest">Fastest</button>
+          <button type="button" class="seg" data-value="shortest">Shortest</button>
+          <button type="button" class="seg" data-value="balanced">Balanced</button>
+        </div>
+      </div>
+
+      <details class="advanced">
+        <summary>Advanced options</summary>
+
+        <div class="field">
+          <label for="departure">Departure time <span class="muted">(optional)</span></label>
+          <input type="time" id="departure" value="09:00">
+        </div>
+
+        <label class="checkbox-row">
+          <input type="checkbox" id="optimize-stops" checked>
+          <span>Optimize stop order</span>
+        </label>
+        <label class="checkbox-row">
+          <input type="checkbox" id="avoid-traffic">
+          <span>Avoid heavy traffic</span>
+        </label>
+        <label class="checkbox-row">
+          <input type="checkbox" id="avoid-construction">
+          <span>Avoid construction zones</span>
+        </label>
+      </details>
+
+      <button type="submit" class="btn-primary" id="find-route-btn">
+        <span>Find Best Route</span>
+      </button>
+    </form>
+
+    <div id="route-panel" class="route-panel hidden">
+      <!-- populated by app.js -->
+    </div>
+  </aside>
+
+  <!-- ============ MAP ============ -->
+  <main class="map-area">
+    <div id="map"></div>
+
+    <div class="map-topbar">
+      <div id="status-pill" class="status-pill">Loading network…</div>
+    </div>
+
+    <div id="empty-state" class="empty-state">
+      <div class="empty-glyph">
+        <svg viewBox="0 0 48 48" width="40" height="40">
+          <circle cx="24" cy="24" r="20" fill="none" stroke="var(--line)" stroke-width="1.5" stroke-dasharray="3 5"/>
+          <circle cx="24" cy="24" r="3" fill="var(--accent-route)"/>
+        </svg>
+      </div>
+      <p>Choose a start and destination, then <strong>Find Best Route</strong>.</p>
+    </div>
+  </main>
+
+</div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
